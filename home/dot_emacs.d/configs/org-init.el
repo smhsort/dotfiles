@@ -65,6 +65,7 @@
   (org-modern-star '("●" "○" "•" "◦"))
   (org-modern-todo nil))
 
+;; journaling
 (use-package org-journal
   :ensure t
   :defer t
@@ -73,6 +74,15 @@
   :config
   (setq org-journal-dir "~/Dropbox/org/journal/"
 	org-journal-date-format "%A, %d %B %Y"))
+
+;; org-alert
+(use-package org-alert
+  :ensure t
+  :config
+  (setq alert-default-style 'libnotify)
+  (setq org-alert-interval 300
+	org-alert-notify-cutoff 10
+	org-alert-notify-after-event-cutoff 10))
 
 ;; hooks
 (eval-after-load "org"
